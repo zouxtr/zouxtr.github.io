@@ -1,0 +1,142 @@
+{
+  "owner": "zouxtr",
+  "syncedAt": "2026-12-07T00:00:00Z",
+  "note": "Only public, non-fork repositories owned by zouxtr. Set \"featured\": true on primary repos to float them to the top and highlight them. Edit websiteUrl when a project gets a live site. Replace empty screenshots in assets/screenshots/.",
+  "projects": [
+    {
+      "name": "libreharnes",
+      "description": "Lightweight, CPU-first local AI harness with a desktop launcher, web UI, and OpenAI-compatible API.",
+      "language": "TypeScript",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/libreharnes",
+      "websiteUrl": "https://example.com",
+      "websiteIsPlaceholder": true,
+      "screenshot": "assets/screenshots/libreharnes.png",
+      "topics": ["cpu", "gguf", "llama-cpp", "local-llm", "nodejs", "openai-compatible", "react", "self-hosted"],
+      "updated": "2026-11-11T12:30:18Z",
+      "featured": true
+    },
+    {
+      "name": "learny-vocab-trainer",
+      "description": "Offline-first PWA for turning vocabulary lists into interactive study sessions: flashcards, quizzes, and spaced repetition.",
+      "language": "TypeScript",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/learny-vocab-trainer",
+      "websiteUrl": "https://learny-vocab-trainer.vercel.app",
+      "websiteIsPlaceholder": false,
+      "screenshot": "assets/screenshots/learny-vocab-trainer.png",
+      "topics": [],
+      "updated": "2026-11-25T15:39:06Z",
+      "featured": true
+    },
+    {
+      "name": "libre_qr",
+      "description": "LibreQR: free, open-source, offline text-to-QR web app.",
+      "language": "Svelte",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/libre_qr",
+      "websiteUrl": "https://qrlibre-two.vercel.app",
+      "websiteIsPlaceholder": false,
+      "screenshot": "assets/screenshots/libre_qr.png",
+      "topics": [],
+      "updated": "2026-09-16T13:31:17Z",
+      "featured": true
+    },
+    {
+      "name": "my-lite-xl-plugins",
+      "description": "A small collection of Lite XL plugins: build the current file and highlight errors, and open a terminal in the current file's folder.",
+      "language": "Lua",
+      "stars": 1,
+      "repoUrl": "https://github.com/zouxtr/my-lite-xl-plugins",
+      "websiteUrl": "https://example.com",
+      "websiteIsPlaceholder": true,
+      "screenshot": "assets/screenshots/my-lite-xl-plugins.png",
+      "topics": ["build", "lite-xl", "lite-xl-plugin", "lua"],
+      "updated": "2026-12-07T13:45:39Z"
+    },
+    {
+      "name": "list-checker",
+      "description": "Offline single-file web app for tracking competitive programming practice lists.",
+      "language": "HTML",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/list-checker",
+      "websiteUrl": "https://list-checker-topaz.vercel.app",
+      "websiteIsPlaceholder": false,
+      "screenshot": "assets/screenshots/list-checker.png",
+      "topics": [],
+      "updated": "2026-12-01T21:04:57Z"
+    },
+    {
+      "name": "black-jack-tui",
+      "description": "A terminal Blackjack game with real unrigged deck simulation, animated card dealing, and ASCII cards. Python + curses.",
+      "language": "Python",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/black-jack-tui",
+      "websiteUrl": "https://example.com",
+      "websiteIsPlaceholder": true,
+      "screenshot": "assets/screenshots/black-jack-tui.png",
+      "topics": [],
+      "updated": "2026-11-27T12:47:52Z"
+    },
+    {
+      "name": "alien-games",
+      "description": "Four zero-dependency terminal arcade games (Alientris, Alien-Man, Alien-Pong, Alien-Break) in Python + curses.",
+      "language": "Python",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/alien-games",
+      "websiteUrl": "https://example.com",
+      "websiteIsPlaceholder": true,
+      "screenshot": "assets/screenshots/alien-games.png",
+      "topics": [],
+      "updated": "2026-09-09T18:28:13Z"
+    },
+    {
+      "name": "albert-appimage-plugin",
+      "description": "Albert launcher plugin that indexes AppImage files in common folders and launches them from the search bar.",
+      "language": "Python",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/albert-appimage-plugin",
+      "websiteUrl": "https://example.com",
+      "websiteIsPlaceholder": true,
+      "screenshot": "assets/screenshots/albert-appimage-plugin.png",
+      "topics": [],
+      "updated": "2026-09-08T19:26:16Z"
+    },
+    {
+      "name": "cube",
+      "description": "Single-file Rubik's Cube scrambler with an animated 3D cube, WCA scrambles, and solve-reference algorithms.",
+      "language": "HTML",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/cube",
+      "websiteUrl": "https://cube-lemon.vercel.app",
+      "websiteIsPlaceholder": false,
+      "screenshot": "assets/screenshots/cube.png",
+      "topics": [],
+      "updated": "2026-09-08T19:20:54Z"
+    },
+    {
+      "name": "image-to-table",
+      "description": "Turn handwritten vocabulary images into a formatted Excel table via the OpenRouter API. Configurable source and target languages.",
+      "language": "Python",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/image-to-table",
+      "websiteUrl": "https://example.com",
+      "websiteIsPlaceholder": true,
+      "screenshot": "assets/screenshots/image-to-table.png",
+      "topics": [],
+      "updated": "2026-08-15T15:36:37Z"
+    },
+    {
+      "name": "walk-to-osm",
+      "description": "Log GPS locations on walks and contribute them to OpenStreetMap, all from your browser.",
+      "language": "JavaScript",
+      "stars": 0,
+      "repoUrl": "https://github.com/zouxtr/walk-to-osm",
+      "websiteUrl": "https://zouxtr.github.io/walk-to-osm/",
+      "websiteIsPlaceholder": false,
+      "screenshot": "assets/screenshots/walk-to-osm.png",
+      "topics": [],
+      "updated": "2026-07-02T18:58:39Z"
+    }
+  ]
+}

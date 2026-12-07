@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vga" data-motion="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZOUXTR // project archive</title>
+  <meta name="description" content="A DOS-style archive of open-source projects by zouxtr: developer tools, terminal games, offline web apps, and local AI.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/crt.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("zouxtr.theme");
+        if (t === "vga" || t === "amber" || t === "green") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+        if (localStorage.getItem("zouxtr.crt") === "off") {
+          document.documentElement.classList.add("crt-off");
+        }
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.setAttribute("data-motion", "reduced");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">SKIP TO CONTENT</a>
+
+  <!-- Boot sequence overlay -->
+  <div class="boot" id="boot" hidden aria-hidden="true">
+    <div class="boot__inner" id="boot-lines"></div>
+  </div>
+
+  <!-- CRT overlays -->
+  <div class="crt" aria-hidden="true">
+    <div class="crt__scanlines"></div>
+    <div class="crt__grille"></div>
+    <div class="crt__flicker"></div>
+    <div class="crt__beam"></div>
+    <div class="crt__glass"></div>
+    <div class="crt__vignette"></div>
+  </div>
+
+  <div class="monitor">
+    <div class="monitor__screen">
+      <div class="screen" id="screen">
+
+        <header class="site-header">
+          <nav class="menubar" aria-label="Primary">
+            <span class="menubar__brand">ZOUXTR-OS</span>
+            <a class="menubar__item" href="#about">About</a>
+            <a class="menubar__item" href="#projects">Projects</a>
+            <a class="menubar__item" href="https://github.com/zouxtr" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span class="menubar__spacer"></span>
+            <span class="menubar__clock" id="clock" aria-hidden="true">-- --- ---- --:--:--</span>
+            <button class="menubar__action" type="button" id="theme-toggle" aria-label="Switch colour theme">THEME:VGA</button>
+            <button class="menubar__action" type="button" id="crt-toggle" aria-label="Toggle CRT effect">CRT:ON</button>
+          </nav>
+        </header>
+
+        <div class="page">
+          <main id="main">
+
+            <!-- ================= HERO ================= -->
+            <section class="hero" aria-labelledby="hero-title">
+              <h1 id="hero-title" class="hero__wordmark">
+                <span class="hero__wordmark-text" data-text="ZOUXTR">ZOUXTR</span>
+                <span class="visually-hidden">&mdash; open-source project archive</span>
+              </h1>
+              <p class="hero__kicker">PROJECT ARCHIVE <span aria-hidden="true">//</span> EST. 2026</p>
+              <p class="hero__tagline"><span class="prompt-caret">&gt;</span> open-source tools, terminal games &amp; local AI<span class="hero__caret" aria-hidden="true"></span></p>
+              <div class="hero__meta">
+                <span>OWNER <b>zouxtr</b></span>
+                <span>PROJECTS <b id="stat-count">--</b></span>
+                <span>SITES <b id="stat-sites">--</b></span>
+                <span>SYNCED <b id="stat-synced">--</b></span>
+              </div>
+            </section>
+
+            <!-- ================= ABOUT ================= -->
+            <section class="block" id="about" aria-labelledby="about-heading">
+              <h2 class="section-heading" id="about-heading">ABOUT ME<span class="section-heading__line"></span></h2>
+
+              <div class="about-grid">
+                <article class="panel">
+                  <h3 class="panel__title">WHOAMI</h3>
+                  <p class="about-lead">
+                    Hi! I make stuff i need or that i think will make a interesting project.
+                    Most of my projects you can run on your own machine, but some of them 
+                    also have demos online, wich you can use. Some of my most memorable 
+                    repos are a language learning app i build to practise German (dont ask 
+                    how its going), a harnes for local models, because i could find a light
+                    weight harnes that will also give my modes tool acses, and a qr code 
+                    generator because why not. The rest of my repos are fun games and 
+                    tools i neede in my workflow.
+                  </p>
+                  <p>
+                    In this page you can explore my projects and ideas. Feel free to leave
+                    feedback in github.
+                    :)
+                  </p>
+
+                  <dl class="whoami">
+                    <dt>Name</dt>
+                    <dd>zouxtr</dd>
+                    <dt>Location</dt>
+                    <dd>Earth</dd>
+                    <dt>Focus</dt>
+                    <dd>offline-first apps, dev tooling, terminal games, local AI</dd>
+                    <dt>Stack</dt>
+                    <dd>TypeScript &middot; Python &middot; Svelte &middot; React &middot; Lua &middot; plain HTML</dd>
+                    <dt>Currently</dt>
+                    <dd>building Lite XL plugins &amp; a CPU-first AI harness</dd>
+                  </dl>
+
+                  <div class="about-links">
+                    <a class="btn" href="https://github.com/zouxtr" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="btn btn--ghost" href="#projects">Projects</a>
+                  </div>
+                </article>
+
+                <aside class="panel" aria-label="Terminal portrait">
+                  <h3 class="panel__title">SYSINFO</h3>
+                  <pre class="about-ascii" aria-hidden="true">
+  ______________________
+ /                      \
+|  ZOUXTR-OS  v1.0        |
+|  ---------------------  |
+|  CPU ....... 640K OK    |
+|  RAM ....... ENOUGH     |
+|  MOOD ...... COMPILING  |
+|  COFFEE .... [########] |
+|  UPTIME .... SINCE BOOT |
+|  ---------------------  |
+|  &gt; no cloud. no login.  |
+|  &gt; just files.          |
+ \______________________/
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||</pre>
+                  <p class="card__meta" style="margin-top:1rem">
+                    <span class="meta-star">*</span> static &middot; offline &middot; no dependencies
+                  </p>
+                </aside>
+              </div>
+            </section>
+
+            <!-- ================= PROJECTS ================= -->
+            <section class="block" id="projects" aria-labelledby="projects-heading">
+              <h2 class="section-heading" id="projects-heading">PROJECTS<span class="section-heading__line"></span></h2>
+
+              <div class="panel panel--flush">
+                <h3 class="panel__title">DIRECTORY</h3>
+                <div style="padding:1.4rem clamp(0.9rem,2vw,1.4rem) 1.2rem">
+                  <p class="dir-head">
+                    <span class="dir-head__cmd">DIR /W</span>
+                    <span id="dir-summary">loading directory listing&hellip;</span>
+                  </p>
+                  <table class="dir-table" id="dir-table">
+                    <caption>Public repositories by zouxtr</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Language</th>
+                        <th scope="col" class="col-size">Stars</th>
+                        <th scope="col" class="col-date">Updated</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dir-body">
+                      <tr><td colspan="4">Reading C:\PROJECTS &hellip;</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="dir-foot" id="dir-foot"></p>
+                </div>
+              </div>
+
+              <div class="card-grid" id="card-grid" aria-live="polite" aria-busy="true">
+                <p class="dir-foot">Initialising card grid&hellip;</p>
+              </div>
+
+              <noscript>
+                <div class="notice">
+                  JavaScript is disabled, so the interactive listing is unavailable.
+                  Direct links to every public repository:
+                </div>
+                <ul class="noscript-list">
+                  <li><a href="https://github.com/zouxtr/libreharnes">libreharnes</a> &mdash; CPU-first local AI harness with desktop launcher, web UI, OpenAI-compatible API.</li>
+                  <li><a href="https://github.com/zouxtr/learny-vocab-trainer">learny-vocab-trainer</a> &mdash; Offline-first vocabulary PWA with flashcards, quizzes and spaced repetition.</li>
+                  <li><a href="https://github.com/zouxtr/libre_qr">libre_qr</a> &mdash; Free, offline text-to-QR web app.</li>
+                  <li><a href="https://github.com/zouxtr/my-lite-xl-plugins">my-lite-xl-plugins</a> &mdash; Lite XL plugins: build current file, highlight errors, open a terminal.</li>
+                  <li><a href="https://github.com/zouxtr/list-checker">list-checker</a> &mdash; Offline single-file app for tracking competitive programming practice lists.</li>
+                  <li><a href="https://github.com/zouxtr/black-jack-tui">black-jack-tui</a> &mdash; Terminal Blackjack with a real deck simulation, animation and ASCII cards.</li>
+                  <li><a href="https://github.com/zouxtr/alien-games">alien-games</a> &mdash; Four zero-dependency terminal arcade games in Python + curses.</li>
+                  <li><a href="https://github.com/zouxtr/albert-appimage-plugin">albert-appimage-plugin</a> &mdash; Albert launcher plugin that finds and launches AppImages.</li>
+                  <li><a href="https://github.com/zouxtr/cube">cube</a> &mdash; Single-file Rubik's Cube scrambler with an animated 3D cube.</li>
+                  <li><a href="https://github.com/zouxtr/image-to-table">image-to-table</a> &mdash; Turn handwritten vocabulary images into an Excel table via OpenRouter.</li>
+                  <li><a href="https://github.com/zouxtr/walk-to-osm">walk-to-osm</a> &mdash; Log GPS locations on walks and contribute them to OpenStreetMap.</li>
+                </ul>
+              </noscript>
+            </section>
+
+          </main>
+
+          <footer class="footer">
+            <div class="footer__row">
+              <span><b id="foot-count">--</b> PROJECTS</span>
+              <span><b id="foot-sites">--</b> LIVE SITES</span>
+              <span>LAST SYNC <b id="foot-synced">--</b></span>
+            </div>
+            <div class="footer__row">
+              <span>&copy; <span id="foot-year">2026</span> zouxtr</span>
+              <span>Built with HTML, CSS &amp; no dependencies.</span>
+              <span>Best viewed in a terminal, obviously.</span>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Docked command prompt -->
+        <div class="promptdock">
+          <div class="prompt-output" id="prompt-output" aria-live="polite" aria-label="Command output"></div>
+          <form class="prompt-form" id="prompt-form" autocomplete="off">
+            <label class="prompt-label" for="prompt-input">C:\&gt;</label>
+            <input
+              class="prompt-input"
+              id="prompt-input"
+              type="text"
+              name="command"
+              placeholder="type HELP and press ENTER"
+              aria-describedby="prompt-hint"
+              spellcheck="false"
+              autocapitalize="off">
+            <span class="prompt-hint" id="prompt-hint">HELP = COMMANDS</span>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="monitor__chin">
+      <span class="monitor__led" aria-hidden="true"></span>
+      <span>ZOUXTR-OS v1.0</span>
+      <span class="monitor__label">PHOSPHOR MONITOR &mdash; 80&times;25</span>
+    </div>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/prompt.js" defer></script>
+  <script src="js/boot.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

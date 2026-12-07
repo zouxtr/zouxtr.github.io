@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vga">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BAD COMMAND OR FILE NAME // ZOUXTR-OS</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/crt.css">
+  <style>
+    body {
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .err {
+      max-width: 62ch;
+      width: 100%;
+    }
+    .err pre {
+      margin: 0 0 1.2rem;
+      color: var(--primary);
+      font-size: clamp(0.5rem, 2vw, 0.95rem);
+      line-height: 1.05;
+      white-space: pre;
+      overflow-x: auto;
+      text-shadow: 0 0 10px var(--glow);
+    }
+    .err h1 {
+      color: var(--alert);
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+    }
+    .err p {
+      margin-bottom: 0.6rem;
+      color: var(--fg-dim);
+    }
+    .err__path {
+      color: var(--accent);
+      word-break: break-all;
+    }
+    .err a {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: 0.25em 0.9em;
+      border: 2px solid var(--panel-border);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .err a:hover,
+    .err a:focus-visible {
+      background: var(--primary-bright);
+      color: var(--screen-bg);
+    }
+  </style>
+</head>
+<body>
+  <div class="crt" aria-hidden="true">
+    <div class="crt__scanlines"></div>
+    <div class="crt__grille"></div>
+    <div class="crt__flicker"></div>
+    <div class="crt__beam"></div>
+    <div class="crt__glass"></div>
+    <div class="crt__vignette"></div>
+  </div>
+
+  <main class="err">
+    <pre aria-hidden="true">
+  ####  ####   ####  #  #
+ #    # #   # #    #  ##
+ #    # #   # #    #  ###
+ #    # #   # #    #  # ##
+  ####  ####   ####  #  #</pre>
+    <h1>BAD COMMAND OR FILE NAME</h1>
+    <p>ZOUXTR-OS could not find this path:</p>
+    <p class="err__path" id="bad-path">/</p>
+    <p>Check the spelling, then retry the command.</p>
+    <a href="./">CD C:\ &rarr; RETURN HOME</a>
+  </main>
+
+  <script>
+    (function () {
+      var path = document.getElementById("bad-path");
+      if (path) path.textContent = location.pathname + location.hash;
+      try {
+        var t = localStorage.getItem("zouxtr.theme");
+        if (t === "vga" || t === "amber" || t === "green") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+        if (localStorage.getItem("zouxtr.crt") === "off") {
+          document.documentElement.classList.add("crt-off");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

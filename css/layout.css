@@ -1,0 +1,407 @@
+/* ============================================================
+   layout.css — monitor frame, screen, menubar, hero, sections
+   ============================================================ */
+
+/* ---------- Monitor frame ---------- */
+.monitor {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 2.2vw, 34px);
+  padding-bottom: clamp(6px, 1.4vw, 20px);
+  background:
+    radial-gradient(120% 90% at 50% 0%, #3a3f43 0%, #23262a 38%, #141618 78%, #0a0b0c 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.09);
+}
+
+.monitor__screen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: var(--radius-screen);
+  background: #0b0c0d;
+  padding: clamp(6px, 1vw, 14px);
+  box-shadow:
+    inset 0 0 0 2px #0a0a0a,
+    inset 0 0 22px rgba(0, 0, 0, 0.9),
+    0 0 0 2px var(--bezel-light),
+    0 0 0 6px var(--bezel),
+    0 12px 34px rgba(0, 0, 0, 0.65);
+}
+
+.screen {
+  position: absolute;
+  inset: clamp(6px, 1vw, 14px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: var(--screen-bg);
+  border-radius: calc(var(--radius-screen) - 6px);
+  padding: clamp(14px, 2.4vw, 40px) clamp(14px, 3vw, 56px) 0;
+  scrollbar-width: thin;
+}
+
+.screen::-webkit-scrollbar {
+  width: 14px;
+}
+
+.screen::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+.screen::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border: 3px solid #0a0a0a;
+}
+
+.monitor__chin {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 6px 0;
+  color: #7d8388;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.monitor__led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38ff7a;
+  box-shadow: 0 0 8px #38ff7a, 0 0 16px rgba(56, 255, 122, 0.5);
+  animation: led-pulse 3.2s ease-in-out infinite;
+}
+
+html[data-theme="amber"] .monitor__led {
+  background: #ffb000;
+  box-shadow: 0 0 8px #ffb000, 0 0 16px rgba(255, 176, 0, 0.5);
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.monitor__label {
+  margin-left: auto;
+  color: #5e6469;
+}
+
+/* ---------- Menu bar ---------- */
+.menubar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 0 calc(clamp(14px, 3vw, 56px) * -1);
+  padding: 0 clamp(14px, 3vw, 56px);
+  background: var(--panel-title-bg);
+  border-bottom: 2px solid var(--panel-border);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.menubar__brand {
+  padding: 0.32em 0.7em 0.32em 0;
+  margin-right: 0.6em;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: var(--primary-bright);
+  text-shadow: 0 0 8px var(--glow);
+  white-space: nowrap;
+}
+
+.menubar__item {
+  padding: 0.3em 0.75em;
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-right: 1px solid var(--panel-border);
+  white-space: nowrap;
+}
+
+.menubar__item:first-of-type {
+  border-left: 1px solid var(--panel-border);
+}
+
+.menubar__item:hover,
+.menubar__item:focus-visible,
+.menubar__item[aria-current="true"] {
+  background: var(--primary-bright);
+  color: var(--screen-bg);
+  outline: none;
+  text-shadow: none;
+}
+
+.menubar__spacer {
+  flex: 1 1 auto;
+}
+
+.menubar__clock {
+  padding: 0.3em 0.7em;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.menubar__action {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.3em 0.7em;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.menubar__action:hover,
+.menubar__action:focus-visible {
+  background: var(--primary-bright);
+  color: var(--screen-bg);
+}
+
+.menubar__action[data-state="off"] {
+  color: var(--fg-faint);
+  text-decoration: line-through;
+}
+
+/* ---------- Content shell ---------- */
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-bottom: 3.5rem;
+}
+
+.hero {
+  padding: clamp(1.6rem, 4vw, 3.2rem) 0 1.4rem;
+}
+
+.hero__wordmark {
+  margin: 0;
+  line-height: 0.9;
+  position: relative;
+}
+
+.hero__wordmark-text {
+  display: inline-block;
+  position: relative;
+  color: var(--primary);
+  font-family: var(--font);
+  font-size: clamp(3.6rem, 13vw, 9.5rem);
+  line-height: 0.82;
+  letter-spacing: 0.06em;
+  text-shadow:
+    0 0 4px var(--glow),
+    0 0 18px var(--glow),
+    0 0 42px var(--glow);
+}
+
+.hero__wordmark-text::before,
+.hero__wordmark-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: none;
+  opacity: 0.5;
+}
+
+.hero__wordmark-text::before {
+  color: #ff3b6b;
+  transform: translate(-2px, 0);
+  mix-blend-mode: screen;
+}
+
+.hero__wordmark-text::after {
+  color: #3bd8ff;
+  transform: translate(2px, 0);
+  mix-blend-mode: screen;
+}
+
+html.crt-off .hero__wordmark-text::before,
+html.crt-off .hero__wordmark-text::after {
+  display: none;
+}
+
+/* Chromatic fringe — sells the CRT look */
+.hero__kicker {
+  margin-top: 0.9rem;
+  color: var(--fg-faint);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.hero__kicker span {
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.hero__tagline {
+  margin-top: 0.65rem;
+  color: var(--fg);
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+}
+
+.hero__tagline .prompt-caret {
+  color: var(--accent);
+}
+
+.hero__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.02em;
+  margin-left: 0.16em;
+  background: var(--primary-bright);
+  vertical-align: -0.16em;
+  animation: blink 1.05s steps(2, start) infinite;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.6em;
+  margin-top: 1.1rem;
+  color: var(--fg-faint);
+  font-size: 1.02rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero__meta b {
+  color: var(--primary-bright);
+  font-weight: normal;
+}
+
+section.block {
+  margin-top: 2.6rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-bottom: 0.9rem;
+  color: var(--primary-bright);
+  font-weight: normal;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px var(--glow);
+}
+
+.section-heading::before {
+  content: "C:\\>";
+  color: var(--accent);
+  font-size: 0.72em;
+  letter-spacing: 0;
+}
+
+.section-heading__line {
+  flex: 1 1 auto;
+  height: 0;
+  border-top: 2px solid var(--panel-border);
+  opacity: 0.7;
+}
+
+/* ---------- Grids ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .monitor {
+    position: static;
+    padding: 0;
+    background: var(--screen-bg);
+    display: block;
+  }
+
+  .monitor__screen {
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .screen {
+    position: relative;
+    inset: auto;
+    overflow: visible;
+    min-height: 100vh;
+    border-radius: 0;
+    padding: 1rem 1rem 6rem;
+  }
+
+  .monitor__chin {
+    display: none;
+  }
+
+  .menubar {
+    margin: 0 -1rem;
+    padding: 0 0.6rem;
+  }
+
+  .menubar__brand {
+    width: 100%;
+    padding: 0.35em 0 0.15em;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .menubar__clock {
+    display: none;
+  }
+
+  .menubar__item {
+    padding: 0.32em 0.55em;
+    font-size: 1.05rem;
+  }
+
+  .menubar__action {
+    font-size: 1.05rem;
+  }
+
+  .hero__wordmark-text {
+    font-size: clamp(3rem, 17vw, 5rem);
+  }
+
+  section.block {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --fs: 1.22rem;
+  }
+
+  .menubar__item,
+  .menubar__action {
+    padding: 0.3em 0.4em;
+    font-size: 0.98rem;
+  }
+}

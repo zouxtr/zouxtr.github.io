@@ -1,0 +1,140 @@
+/* ============================================================
+   crt.css — scanlines, aperture grille, vignette, flicker, beam
+   ============================================================ */
+
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 1. Scanlines */
+.crt__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--scanline) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0.85;
+}
+
+/* 2. Aperture grille (faint RGB stripes) */
+.crt__grille {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.035) 0 1px,
+    rgba(0, 255, 0, 0.035) 1px 2px,
+    rgba(0, 0, 255, 0.035) 2px 3px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+/* 3. Vignette + glass curvature */
+.crt__vignette {
+  position: absolute;
+  inset: -2px;
+  background:
+    radial-gradient(130% 115% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.42) 88%, rgba(0, 0, 0, 0.72) 100%);
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.55),
+    inset 0 0 26px rgba(0, 0, 0, 0.5);
+  border-radius: 18px;
+}
+
+.crt__glass {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.055) 0%, transparent 22%),
+    radial-gradient(60% 40% at 26% 8%, rgba(255, 255, 255, 0.05), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* 4. Flicker */
+.crt__flicker {
+  position: absolute;
+  inset: 0;
+  background: rgba(120, 255, 255, 0.012);
+  animation: crt-flicker 6.5s steps(1, end) infinite;
+}
+
+@keyframes crt-flicker {
+  0%, 96%, 100% { opacity: 0.85; }
+  96.5% { opacity: 1; }
+  97% { opacity: 0.65; }
+  97.5% { opacity: 1; }
+  98% { opacity: 0.75; }
+}
+
+/* 5. Rolling refresh beam */
+.crt__beam {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 18vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(140, 255, 255, 0.035) 45%,
+    rgba(190, 255, 255, 0.06) 50%,
+    rgba(140, 255, 255, 0.035) 55%,
+    transparent 100%
+  );
+  animation: crt-beam 9s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes crt-beam {
+  0% { transform: translateY(-22vh); }
+  100% { transform: translateY(112vh); }
+}
+
+/* 6. Text bloom — applied to the screen content only */
+.screen {
+  text-shadow: 0 0 1px currentColor;
+}
+
+/* ---------- CRT off switch ---------- */
+html.crt-off .crt {
+  display: none;
+}
+
+html.crt-off .screen {
+  text-shadow: none;
+}
+
+/* ---------- Motion & print guards ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .crt__flicker,
+  .crt__beam {
+    display: none;
+  }
+
+  html[data-motion="reduced"] .crt__beam {
+    display: none;
+  }
+}
+
+@media print {
+  .crt,
+  .boot,
+  .promptdock,
+  .monitor__chin {
+    display: none !important;
+  }
+
+  .monitor,
+  .screen {
+    position: static;
+    overflow: visible;
+    background: #fff;
+    color: #000;
+  }
+}
